@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="airt-id" content="avatar-watch-order-tracker">
+<meta name="airt-version" content="1.0">
+<title>Avatar watch-order tracker</title>
+<style>
+:root{--bg:#eef1ef;--card:#fff;--ink:#172126;--soft:#56646b;--line:#d9e0de;--acc:#0f6e78;--warm:#e0812a;--ok:#2a8a4f;--a:#e3f1f2;--aink:#0f6e78;--k:#f3ecdf;--kink:#8a5a14}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{max-width:560px;margin:0 auto;padding:14px 14px 2px}
+h1{margin:0;font-size:23px;letter-spacing:-.4px;line-height:1.12}
+.fan{display:inline-block;margin-top:5px;font-size:12px;font-weight:700;color:#7a5b00;background:#fff4cc;border:1px solid #ecd78a;border-radius:99px;padding:2px 9px}
+main{max-width:560px;margin:0 auto;padding:4px 12px 28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 12px;margin:8px 0}
+button{font:inherit;border:0;cursor:pointer}
+.prog{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.prog b{font-size:28px;font-weight:900;letter-spacing:-.5px}
+.prog span{font-size:14px;color:var(--soft);font-weight:700}
+.bar{height:10px;background:#e1e7e5;border-radius:9px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--warm));border-radius:9px;transition:width .35s}
+.split{font-size:13px;color:var(--soft);font-weight:700;margin-top:6px}
+.next{margin-top:6px;font-size:15px}
+.next b{color:var(--acc)}
+.done-all{color:var(--ok);font-weight:800}
+.seg{display:flex;background:#e0e6e4;border-radius:14px;padding:4px;gap:3px}
+.seg button{flex:1 1 auto;min-width:0;min-height:44px;border-radius:11px;background:transparent;font-weight:800;font-size:13.5px;color:var(--soft);padding:0 2px;line-height:1.1}
+@media (max-width:360px){.seg button{font-size:12.5px;padding:0 1px}}
+.seg button.on{background:var(--acc);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.tip{font-size:13px;color:var(--soft);margin:7px 2px 0}
+h2{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:16.5px;margin:16px 4px 6px}
+h2 small{font-size:13px;color:var(--soft);font-weight:800;white-space:nowrap}
+h2.full small{color:var(--ok)}
+.book{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 10px 12px;margin:0 0 9px}
+.book.full{background:#f0f8f3;border-color:#bfe3cc}
+.bhead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.bt{font-weight:800;font-size:16.5px;line-height:1.2}
+.meta{font-size:12.5px;color:var(--soft);font-weight:700;margin-top:3px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.kind{font-size:11px;font-weight:900;letter-spacing:.3px;border-radius:7px;padding:1px 6px;text-transform:uppercase}
+.kind.a{background:var(--a);color:var(--aink)}
+.kind.k{background:var(--k);color:var(--kink)}
+.bc{font-size:13px;font-weight:900;color:var(--soft);white-space:nowrap;padding-top:2px}
+.full .bc{color:var(--ok)}
+.blurb{font-size:13.5px;color:var(--soft);margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;margin-top:9px}
+.ep{height:46px;border-radius:13px;border:2px solid #c5cfcc;background:#fff;font-weight:900;font-size:16px;color:var(--ink);display:flex;align-items:center;justify-content:center;padding:0}
+.ep.seen{background:var(--ok);border-color:var(--ok);color:#fff}
+.ep.up{box-shadow:0 0 0 3px var(--warm);border-color:var(--warm)}
+.all{margin-top:9px;min-height:40px;width:100%;border-radius:12px;background:#eef3f2;color:var(--acc);font-weight:800;font-size:14px}
+.pop{animation:pp .45s}
+@keyframes pp{0%{transform:scale(1)}35%{transform:scale(1.15)}100%{transform:scale(1)}}
+.empty{text-align:center;color:var(--ok);font-weight:800;padding:18px 8px}
+#reset{width:100%;min-height:48px;border-radius:14px;background:#fff;border:2px solid #cbd5d2;color:var(--acc);font-weight:800;font-size:16px}
+#reset.sure{background:#b42f2f;border-color:#b42f2f;color:#fff}
+.parent{font-size:13px;color:#5b4a12;background:#fff8e0;border:1px solid #f0e0a8;border-radius:14px;padding:8px 11px;margin:10px 0 0}
+.note{font-size:12.5px;color:var(--soft);text-align:center;margin:14px 6px 0;line-height:1.45}
+</style>
+</head>
+<body>
+<header>
+ <h1>Avatar watch-order tracker</h1><span class="fan">Unofficial fan reference</span>
+</header>
+<main>
+ <div class="card" id="progress">
+  <div class="prog"><b id="count">0 of 113</b><span id="pct">0% watched</span></div>
+  <div class="bar"><i id="fill" style="width:0"></i></div>
+  <div class="split" id="split"></div>
+  <div class="next" id="next"></div>
+ </div>
+ <div class="card">
+  <div class="seg" id="seg">
+   <button type="button" data-v="all">Both</button>
+   <button type="button" data-v="a">Airbender</button>
+   <button type="button" data-v="k">Korra</button>
+   <button type="button" data-v="todo">To watch</button>
+  </div>
+  <p class="tip">The two animated series in order, book by book. Tap an episode number to tick it off.</p>
+ </div>
+ <div id="list"></div>
+ <h2>Start again</h2>
+ <button id="reset" type="button">Clear all ticks</button>
+ <p class="parent">For parents: both series were made for kids and families, but they have fantasy fighting and some scary or sad moments, and The Legend of Korra gets darker as it goes. If you're not sure, watch an episode first or check its classification.</p>
+ <p class="note">An unofficial fan reference made for fun, in our own words. Book names, episode counts and years are listed as facts; episode titles are not included. Animated series only. Avatar: The Last Airbender, The Legend of Korra and all related names are trade marks of Nickelodeon, part of Paramount. Not affiliated with, sponsored by or endorsed by Nickelodeon or Paramount. Your ticks are saved on this device only.</p>
+</main>
+<script>
+(function(){
+"use strict";
+var KEY="avatar-watch-order-tracker-data";
+// Series and book names, episode counts and years are facts; the notes are our own words.
+var SERIES=[
+ {id:"a",t:"Avatar: The Last Airbender",y:"2005–2008",short:"Airbender"},
+ {id:"k",t:"The Legend of Korra",y:"2012–2014",short:"Korra"}
+];
+var BOOKS=[
+ {id:"a1",s:"a",t:"Book One: Water",n:20,y:"2005",d:"A cheerful boy wakes up after a hundred years frozen in ice, and two new friends help him head north to learn his first new element."},
+ {id:"a2",s:"a",t:"Book Two: Earth",n:20,y:"2006",d:"The friends cross a huge, busy kingdom looking for a teacher, and a tough new friend joins the team."},
+ {id:"a3",s:"a",t:"Book Three: Fire",n:21,y:"2007–2008",d:"The team travel in secret, train hard and get ready for one big showdown before time runs out."},
+ {id:"k1",s:"k",t:"Book One: Air",n:12,y:"2012",d:"Seventy years on, a bold new Avatar moves to a bustling city to learn the one element she can't do yet."},
+ {id:"k2",s:"k",t:"Book Two: Spirits",n:14,y:"2013",d:"Restless spirits cause trouble, and the Avatar heads back home to the poles to put things right."},
+ {id:"k3",s:"k",t:"Book Three: Change",n:13,y:"2014",d:"New people discover powers of their own, and the Avatar sets out to help them while a dangerous group closes in."},
+ {id:"k4",s:"k",t:"Book Four: Balance",n:13,y:"2014",d:"A few years later, the Avatar has to find her feet again as a new leader tries to take charge of a whole nation."}
+];
+var EPS=[];BOOKS.forEach(function(b){for(var i=1;i<=b.n;i++)EPS.push({id:b.id+"-"+(i<10?"0":"")+i,b:b.id,s:b.s,n:i});});
+var TOTAL=EPS.length, st=load(), sureTimer=null;
+function blank(){return {view:"all",seen:{}};}
+function book(id){for(var i=0;i<BOOKS.length;i++)if(BOOKS[i].id===id)return BOOKS[i];}
+function ep(id){for(var i=0;i<EPS.length;i++)if(EPS[i].id===id)return EPS[i];}
+function okView(v){return v==="todo"||v==="a"||v==="k"?v:"all";}
+function load(){
+ try{var d=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(d&&d.seen&&typeof d.seen==="object"&&!Array.isArray(d.seen)){
+   var r={};EPS.forEach(function(e){if(d.seen[e.id]===true)r[e.id]=true;});
+   return {view:okView(d.view),seen:r};}
+ }catch(e){}
+ return blank();
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function inBook(b){return EPS.filter(function(e){return e.b===b;});}
+function inSeries(s){return EPS.filter(function(e){return e.s===s;});}
+function seenCount(list){return (list||EPS).filter(function(e){return st.seen[e.id];}).length;}
+function label(e){var b=book(e.b),s=SERIES[e.s==="a"?0:1];return s.short+" · "+b.t+" · Episode "+e.n;}
+function nextId(){for(var i=0;i<EPS.length;i++){var e=EPS[i];if((st.view==="a"||st.view==="k")&&e.s!==st.view)continue;if(!st.seen[e.id])return e.id;}return null;}
+function showSeries(s){return st.view==="all"||st.view==="todo"||st.view===s;}
+function render(pop){
+ var n=seenCount(), nx=nextId(), html="";
+ Array.prototype.forEach.call($("seg").children,function(b){b.classList.toggle("on",b.dataset.v===st.view);});
+ $("count").textContent=n+" of "+TOTAL;
+ $("pct").textContent=Math.round(n/TOTAL*100)+"% watched";
+ $("fill").style.width=(n/TOTAL*100)+"%";
+ $("split").textContent="Airbender "+seenCount(inSeries("a"))+" of "+inSeries("a").length+" · Korra "+seenCount(inSeries("k"))+" of "+inSeries("k").length;
+ var sv=(st.view==="a"||st.view==="k")?SERIES[st.view==="a"?0:1]:null;
+ $("next").innerHTML=nx?'Up next: <b>'+esc(label(ep(nx)))+'</b>':'<span class="done-all">'+(sv?"All "+inSeries(sv.id).length+" "+esc(sv.short)+" episodes":"All "+TOTAL+" episodes")+' watched. Well done!</span>';
+ SERIES.forEach(function(s){
+  if(!showSeries(s.id))return;
+  var all=inSeries(s.id), k=seenCount(all), bh="";
+  BOOKS.forEach(function(b){
+   if(b.s!==s.id)return;
+   var eps=inBook(b.id), bk=seenCount(eps), full=bk===eps.length;
+   if(st.view==="todo"&&full)return;
+   bh+='<div class="book'+(full?" full":"")+'" data-book="'+b.id+'"><div class="bhead"><div><div class="bt">'+esc(b.t)+'</div>'+
+    '<div class="meta"><span class="kind '+s.id+'">'+esc(s.short)+'</span>'+b.n+' episodes · '+esc(b.y)+'</div></div><div class="bc">'+bk+' of '+eps.length+'</div></div>'+
+    '<div class="blurb">'+esc(b.d)+'</div><div class="grid">';
+   eps.forEach(function(e){var r=!!st.seen[e.id];
+    if(st.view==="todo"&&r)return;
+    bh+='<button type="button" class="ep'+(r?" seen":"")+(e.id===nx?" up":"")+(pop===e.id?" pop":"")+'" data-id="'+e.id+'" role="checkbox" aria-checked="'+r+'" aria-label="'+esc(b.t)+', episode '+e.n+'">'+e.n+'</button>';});
+   bh+='</div><button type="button" class="all" data-all="'+b.id+'">'+(full?"Untick this book":"Tick off the whole book")+'</button></div>';
+  });
+  if(!bh)return;
+  html+='<h2 data-series="'+s.id+'"'+(k===all.length?' class="full"':'')+'>'+esc(s.t)+'<small>'+k+' of '+all.length+'</small></h2>'+bh;
+ });
+ if(!html)html='<div class="empty">Nothing left to watch. Time for a rewatch!</div>';
+ $("list").innerHTML=html;
+}
+function toggle(id){if(!ep(id))return;if(st.seen[id])delete st.seen[id];else st.seen[id]=true;save();render(id);}
+function toggleBook(b){var eps=inBook(b);if(!eps.length)return;var full=seenCount(eps)===eps.length;eps.forEach(function(e){if(full)delete st.seen[e.id];else st.seen[e.id]=true;});save();render();}
+function setView(v){st.view=okView(v);save();render();}
+function resetAll(){st={view:"all",seen:{}};save();render();}
+document.addEventListener("click",function(ev){
+ var b=ev.target.closest("button");
+ if(!b)return;
+ if(b.dataset.v){setView(b.dataset.v);return;}
+ if(b.dataset.all){toggleBook(b.dataset.all);return;}
+ if(b.dataset.id){var kb=ev.detail===0;toggle(b.dataset.id);var el=document.querySelector('.ep[data-id="'+b.dataset.id+'"]');if(kb&&el)el.focus({preventScroll:true});return;}
+ if(b.id==="reset"){
+  if(b.classList.contains("sure")){clearTimeout(sureTimer);b.classList.remove("sure");b.textContent="Clear all ticks";resetAll();}
+  else{b.classList.add("sure");b.textContent="Tap again to clear all "+TOTAL;sureTimer=setTimeout(function(){b.classList.remove("sure");b.textContent="Clear all ticks";},4000);}
+ }
+});
+window.AvatarTracker={
+ toggle:toggle,toggleBook:toggleBook,setView:setView,reset:resetAll,next:nextId,
+ state:function(){return JSON.parse(JSON.stringify(st));},
+ example:function(){var r={};EPS.slice(0,24).forEach(function(e){r[e.id]=true;});st={view:"all",seen:r};save();render();},
+ clearAll:function(){try{localStorage.removeItem(KEY);}catch(e){}st=blank();render();}
+};
+render();
+})();
+</script>
+</body>
+</html>
